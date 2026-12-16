@@ -1,0 +1,408 @@
+/* Hardware & Circuit Architecture Styles (Preserved & Dark-Adapted) */
+
+.hw-top-layout-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 290px;
+  gap: 12px;
+  margin-bottom: 12px;
+}
+
+@media (max-width: 1100px) {
+  .hw-top-layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.hw-canvas-container {
+  background: #0b111e;
+  border: 1px solid var(--border-default);
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+
+.hw-board-banner {
+  background: var(--bg-surface-2);
+  border-bottom: 1px solid var(--border-default);
+  padding: 8px 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.hw-banner-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.hw-chip-led {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--status-green);
+}
+.hw-chip-led.alert {
+  background: var(--status-red);
+}
+
+.hw-board-title {
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--text-secondary);
+}
+
+.hw-view-container {
+  display: none;
+  position: relative;
+}
+.hw-view-container.active {
+  display: block;
+}
+
+/* System View */
+.hw-system-scroll {
+  overflow-x: auto;
+  padding: 10px;
+}
+
+.hw-system-stage {
+  position: relative;
+  width: 900px;
+  height: 480px;
+  margin: 0 auto;
+}
+
+.hw-system-svg, .hw-circuit-svg {
+  position: absolute;
+  inset: 0;
+  width: 900px;
+  height: 480px;
+  pointer-events: none;
+}
+
+.sys-flow-line {
+  fill: none;
+  stroke-width: 2.5;
+  stroke: #475569;
+}
+.sys-line-cctv { stroke: #38bdf8; }
+.sys-line-sensor { stroke: #10b981; }
+.sys-line-network, .sys-line-wireless { stroke: #38bdf8; }
+
+.sys-blocks-layer, .phys-modules-layer {
+  position: absolute;
+  inset: 0;
+}
+
+.sys-block-card, .phys-module-card {
+  position: absolute;
+  background: #131c2e;
+  border: 1px solid #2b3b57;
+  border-radius: 6px;
+  padding: 10px;
+  color: var(--text-primary);
+  text-align: left;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.sys-block-card:hover, .phys-module-card:hover {
+  border-color: var(--accent-blue);
+}
+
+.sys-block-card.selected, .phys-module-card.selected {
+  border-color: var(--accent-blue);
+  box-shadow: 0 0 0 2px rgba(59, 130, 246, 0.35);
+}
+
+.sys-block-card.alert-active, .phys-module-card.alert-active {
+  border-color: var(--status-red);
+  box-shadow: 0 0 0 2px rgba(239, 68, 68, 0.35);
+}
+
+.sys-block-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.sys-block-tag, .phys-mod-badge {
+  font-family: var(--font-mono);
+  font-size: 9.5px;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--text-muted);
+}
+
+.hw-node-status-led {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--status-green);
+}
+.hw-node-status-led.standby { background: #64748b; }
+.hw-node-status-led.alert { background: var(--status-red); }
+
+.sys-block-title, .phys-mod-name {
+  font-size: 12.5px;
+  font-weight: 700;
+  margin-bottom: 3px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.sys-block-desc {
+  font-size: 11px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+}
+
+.sys-block-rule-box {
+  background: #0c1320;
+  border: 1px solid #243247;
+  border-radius: 4px;
+  padding: 5px 7px;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  margin-bottom: 6px;
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+/* Circuit View */
+.hw-circuit-zoom-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 7px 12px;
+  background: #101827;
+  border-bottom: 1px solid var(--border-subtle);
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.hw-circuit-viewport {
+  overflow: auto;
+  height: 495px;
+  background: #080d18;
+}
+
+.hw-circuit-canvas-inner {
+  position: relative;
+  width: 900px;
+  height: 480px;
+  transform-origin: top left;
+}
+
+.phys-wire {
+  fill: none;
+  stroke-width: 3;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+.wire-green { stroke: #10b981; }
+.wire-orange { stroke: #f59e0b; }
+.wire-black { stroke: #475569; }
+.wire-red-inactive { stroke: #7f1d1d; }
+.wire-red-active { stroke: #ef4444; stroke-width: 3.5; }
+.wire-blue { stroke: #38bdf8; }
+.wire-blue-dashed { stroke: #818cf8; }
+.wire-cctv-cable { stroke: #60a5fa; }
+
+.phys-pin-entry {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  color: var(--text-secondary);
+  margin-top: 3px;
+}
+.phys-pin-dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  display: inline-block;
+}
+.pin-green { background: #10b981; }
+.pin-orange { background: #f59e0b; }
+.pin-black { background: #334155; border: 1px solid #64748b; }
+.pin-red { background: #ef4444; }
+.pin-blue { background: #38bdf8; }
+.pin-gray { background: #64748b; }
+
+.phys-esp32-pcb {
+  background: #0f291e;
+  border: 1px solid #1e523a;
+  border-radius: 4px;
+  padding: 6px;
+  margin: 4px 0;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.phys-esp-rf-shield {
+  background: #94a3b8;
+  color: #0f172a;
+  font-family: var(--font-mono);
+  font-size: 9px;
+  font-weight: 700;
+  padding: 3px 6px;
+  border-radius: 2px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.rf-led {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #10b981;
+}
+.phys-esp-antenna-gold {
+  width: 14px;
+  height: 22px;
+  border: 1.5px solid #fbbf24;
+  border-radius: 2px;
+}
+
+.phys-reed-switch-art {
+  display: flex;
+  gap: 4px;
+  margin: 4px 0;
+  font-family: var(--font-mono);
+  font-size: 9px;
+}
+.phys-magnet-block, .phys-switch-block {
+  background: #1e293b;
+  border: 1px solid #475569;
+  padding: 2px 5px;
+  border-radius: 2px;
+}
+
+.phys-buzzer-cylinder {
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: #1e293b;
+  border: 2px solid #475569;
+  margin: 4px auto;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+.phys-module-card.alarm-pulsing .phys-buzzer-cylinder {
+  border-color: var(--status-red);
+  background: var(--status-red-dim);
+}
+
+.phys-phone-chassis {
+  background: #090d16;
+  border: 1.5px solid #475569;
+  border-radius: 6px;
+  padding: 6px;
+  text-align: center;
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-weight: 700;
+  margin: 4px 0;
+}
+
+.hw-board-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  padding: 8px 12px;
+  background: var(--bg-surface-2);
+  border-top: 1px solid var(--border-subtle);
+  font-size: 11px;
+  color: var(--text-secondary);
+}
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.legend-line {
+  width: 16px;
+  height: 3px;
+  border-radius: 2px;
+}
+.legend-line-sensor { background: #10b981; }
+.legend-line-alarm { background: #ef4444; }
+.legend-line-power { background: #f59e0b; }
+.legend-line-ground { background: #475569; }
+.legend-line-network { background: #38bdf8; }
+.legend-line-cctv { background: repeating-linear-gradient(90deg, #60a5fa 0 5px, transparent 5px 8px); }
+
+/* Hardware Sidebar & Inspector */
+.hw-status-list {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.hw-status-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 5px 8px;
+  background: var(--bg-surface-2);
+  border: 1px solid var(--border-subtle);
+  border-radius: var(--radius-xs);
+  font-size: 12px;
+}
+
+.hw-info-3col-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+@media (max-width: 900px) {
+  .hw-info-3col-grid {
+    grid-template-columns: 1fr;
+  }
+}
+.hw-info-col-heading {
+  font-family: var(--font-mono);
+  font-size: 10.5px;
+  font-weight: 700;
+  color: var(--text-muted);
+  margin-bottom: 8px;
+  letter-spacing: 0.05em;
+}
+.hw-spec-list, .hw-resp-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 5px;
+  font-size: 12px;
+}
+.hw-spec-list li {
+  display: flex;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 4px 0;
+  border-bottom: 1px solid var(--border-subtle);
+}
+.hw-spec-list li span {
+  color: var(--text-secondary);
+}
+.hw-resp-list li {
+  padding-left: 12px;
+  position: relative;
+  color: var(--text-secondary);
+}
+.hw-resp-list li::before {
+  content: '›';
+  position: absolute;
+  left: 0;
+  color: var(--accent-blue);
+}

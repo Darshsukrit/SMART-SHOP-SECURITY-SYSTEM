@@ -1,0 +1,51 @@
+:root {
+  /* Dark-First SOC Surface Hierarchy */
+  --bg-canvas: #090d16;
+  --bg-surface-1: #0f1623;
+  --bg-surface-2: #151e2e;
+  --bg-surface-3: #1c273b;
+  --bg-hover: #212e45;
+
+  /* Borders */
+  --border-subtle: #1e2a3e;
+  --border-default: #27354d;
+  --border-strong: #374a69;
+
+  /* Typography */
+  --text-primary: #f1f5f9;
+  --text-secondary: #94a3b8;
+  --text-muted: #64748b;
+
+  /* Operational Accents */
+  --accent-blue: #3b82f6;
+  --accent-blue-dim: rgba(59, 130, 246, 0.14);
+  --accent-blue-border: rgba(59, 130, 246, 0.35);
+
+  --status-green: #10b981;
+  --status-green-dim: rgba(16, 185, 129, 0.14);
+  --status-green-border: rgba(16, 185, 129, 0.35);
+
+  --status-amber: #f59e0b;
+  --status-amber-dim: rgba(245, 158, 11, 0.14);
+  --status-amber-border: rgba(245, 158, 11, 0.35);
+
+  --status-red: #ef4444;
+  --status-red-dim: rgba(239, 68, 68, 0.16);
+  --status-red-border: rgba(239, 68, 68, 0.45);
+
+  /* Fonts */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  /* Sizing */
+  --topbar-height: 54px;
+  --sidebar-width: 240px;
+  --sidebar-collapsed: 64px;
+  --radius-xs: 4px;
+  --radius-sm: 6px;
+  --radius-md: 8px;
+
+  /* Motion */
+  --ease-fast: 0.15s cubic-bezier(0.2, 0, 0, 1);
+  --ease-normal: 0.22s cubic-bezier(0.2, 0, 0, 1);
+}
