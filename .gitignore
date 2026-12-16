@@ -1,4 +1,16 @@
-# Operating System Files
+# Dependencies & Build
+node_modules/
+dist/
+.vite/
+coverage/
+.vercel/
+
+# Environment & Secrets
+.env
+.env.local
+.env.*.local
+
+# OS Files
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -12,11 +24,10 @@ desktop.ini
 *.sln
 *.swp
 
-# Temporary and Scratch Files
+# Temporary, Recordings & Agent Scratch
 *.tmp
 *.log
 *.mp4
-*.webp
 .gemini/
 .agents/
 scratch/
