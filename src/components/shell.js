@@ -211,7 +211,7 @@ export function initShell(store, onSectionChange) {
 
     const modePill = document.getElementById('topbarModePill');
     const mobileModePill = document.getElementById('mobileModePill');
-    if (modePill) { modePill.className = modeClass; modePill.textContent = modeText; }
+    if (modePill) { modePill.className = `${modeClass} desktop-topbar-status`; modePill.textContent = modeText; }
     if (mobileModePill) { mobileModePill.className = modeClass; mobileModePill.textContent = isAfter ? 'AFTER_HOURS' : 'NORMAL'; }
 
     const active = state.alarmStatus === 'ACTIVE';
@@ -219,7 +219,7 @@ export function initShell(store, onSectionChange) {
     const alarmText = active ? 'ALARM ACTIVE' : 'ALARM IDLE';
     const alarmPill = document.getElementById('topbarAlarmPill');
     const mobileAlarmPill = document.getElementById('mobileAlarmPill');
-    if (alarmPill) { alarmPill.className = alarmClass; alarmPill.textContent = alarmText; }
+    if (alarmPill) { alarmPill.className = `${alarmClass} desktop-topbar-status`; alarmPill.textContent = alarmText; }
     if (mobileAlarmPill) { mobileAlarmPill.className = alarmClass; mobileAlarmPill.textContent = alarmText; }
 
     const notifBadge = document.getElementById('notifUnreadBadge');
