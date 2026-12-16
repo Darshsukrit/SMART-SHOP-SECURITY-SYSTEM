@@ -105,7 +105,7 @@ export function mountIncidentsView(container, store) {
           <button class="btn btn-sm" id="incSortBtn">Sort: ${sortAsc ? 'Oldest' : 'Newest'}</button>
         </div>
 
-        <div class="table-wrap">
+        <div class="table-wrap incident-desktop-table">
           <table class="data-table">
             <thead>
               <tr>
@@ -140,6 +140,30 @@ export function mountIncidentsView(container, store) {
               }
             </tbody>
           </table>
+        </div>
+
+        <div class="incident-mobile-list">
+          ${
+            list.length === 0
+              ? `<div style="text-align:center; padding:20px; color:var(--text-muted);">No matching incidents found.</div>`
+              : list
+                  .map(
+                    (ev) => `
+                <button type="button" class="incident-mobile-card" data-incident-id="${escapeHtml(ev.id)}">
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; margin-bottom:4px;">
+                    <span class="mono" style="font-size:11px; color:var(--text-muted);">${escapeHtml(ev.id)}</span>
+                    <span class="pill ${ev.severity === 'CRITICAL' ? 'pill-red' : ev.severity === 'WARNING' ? 'pill-amber' : 'pill-gray'}">${escapeHtml(ev.severity || 'INFO')}</span>
+                  </div>
+                  <div style="font-size:12.5px; font-weight:500; margin-bottom:5px;">${escapeHtml(ev.event)}</div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; gap:6px; font-size:11px; color:var(--text-secondary);">
+                    <span class="mono">${escapeHtml(formatDateTime(ev.rawTime, { use24Hour: state.settings.use24HourClock }))}</span>
+                    <span class="pill ${ev.incidentState === 'OPEN' ? 'pill-red' : ev.incidentState === 'ACKNOWLEDGED' ? 'pill-amber' : 'pill-green'}">${escapeHtml(ev.incidentState || 'RESOLVED')}</span>
+                  </div>
+                </button>
+              `
+                  )
+                  .join('')
+          }
         </div>
         <div style="margin-top:8px; font-size:11.5px; color:var(--text-muted);">
           Showing ${list.length} of ${state.events.length} persisted events (max 100)

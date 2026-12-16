@@ -8,7 +8,7 @@
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 </head>
 <body>
   <div class="app-shell">
@@ -34,7 +34,7 @@
 
         <span class="topbar-divider"></span>
 
-        <select class="store-select" id="storeSelector" aria-label="Select store location"></select>
+        <select class="store-select desktop-store" id="storeSelector" aria-label="Select store location"></select>
 
         <button class="topbar-search-btn" id="topbarSearchBtn" aria-label="Open global search">
           <span style="display:flex; align-items:center; gap:6px;">
@@ -46,10 +46,10 @@
       </div>
 
       <div class="topbar-right">
-        <span class="pill pill-green" id="topbarModePill">NORMAL</span>
-        <span class="pill pill-gray" id="topbarAlarmPill">ALARM IDLE</span>
+        <span class="pill pill-green desktop-topbar-status" id="topbarModePill">NORMAL</span>
+        <span class="pill pill-gray desktop-topbar-status" id="topbarAlarmPill">ALARM IDLE</span>
 
-        <div class="clock-readout">
+        <div class="clock-readout desktop-topbar-status">
           <span class="clock-readout-time" id="topbarClockTime">--:--:--</span>
           <span class="clock-readout-meta" id="topbarClockMeta">LIVE TIME</span>
         </div>
@@ -58,7 +58,7 @@
 
         <button class="btn btn-sm" id="simToggleBtn" title="Toggle Simulation Harness">
           <i data-lucide="flask-conical" style="width:14px; height:14px;"></i>
-          <span>Simulate</span>
+          <span class="sim-btn-label">Simulate</span>
         </button>
 
         <button class="icon-btn" id="sirenMuteBtn" aria-label="Mute browser siren" title="Mute browser siren">
@@ -72,6 +72,15 @@
       </div>
     </header>
 
+    <!-- MOBILE STATUS SUB-BAR (<= 768px) -->
+    <div class="mobile-status-strip" aria-label="Mobile security status">
+      <div style="display:flex; gap:6px; align-items:center; flex-wrap:wrap;">
+        <span class="pill pill-green" id="mobileModePill">NORMAL</span>
+        <span class="pill pill-gray" id="mobileAlarmPill">ALARM IDLE</span>
+      </div>
+      <span class="mono" style="font-size:11.5px; color:var(--text-secondary);" id="mobileClockTime">--:--:--</span>
+    </div>
+
     <!-- DEDICATED SIMULATION HARNESS BAR -->
     <div class="sim-bar" id="simBar" role="region" aria-label="Simulation controls"></div>
 
@@ -81,6 +90,10 @@
       <!-- COLLAPSIBLE SIDEBAR -->
       <aside class="app-sidebar" id="appSidebar" aria-label="Primary navigation">
         <nav>
+          <div class="sidebar-mobile-store">
+            <label class="kpi-label" for="mobileStoreSelector" style="margin-bottom:4px;">Active Store</label>
+            <select class="select" id="mobileStoreSelector" style="width:100%;"></select>
+          </div>
           <div class="sidebar-group-label">Monitoring</div>
           <button class="nav-item active" data-section="overview" aria-current="page" title="Overview (1)">
             <i data-lucide="layout-dashboard" class="nav-icon"></i>

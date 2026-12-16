@@ -1,51 +1,51 @@
 :root {
-  /* Dark-First SOC Surface Hierarchy */
-  --bg-canvas: #090d16;
-  --bg-surface-1: #0f1623;
-  --bg-surface-2: #151e2e;
-  --bg-surface-3: #1c273b;
-  --bg-hover: #212e45;
+  /* Dark-First Enterprise SOC Surface Hierarchy */
+  --bg-canvas: #080c14;
+  --bg-surface-1: #0e1420;
+  --bg-surface-2: #141c2b;
+  --bg-surface-3: #1a2436;
+  --bg-hover: #1f2b40;
 
-  /* Borders */
-  --border-subtle: #1e2a3e;
-  --border-default: #27354d;
-  --border-strong: #374a69;
+  /* Crisp Hairline Borders */
+  --border-subtle: #1b2538;
+  --border-default: #24324a;
+  --border-strong: #334666;
 
   /* Typography */
-  --text-primary: #f1f5f9;
-  --text-secondary: #94a3b8;
-  --text-muted: #64748b;
+  --text-primary: #edf2f7;
+  --text-secondary: #9aa8bd;
+  --text-muted: #697891;
 
   /* Operational Accents */
   --accent-blue: #3b82f6;
-  --accent-blue-dim: rgba(59, 130, 246, 0.14);
-  --accent-blue-border: rgba(59, 130, 246, 0.35);
+  --accent-blue-dim: rgba(59, 130, 246, 0.12);
+  --accent-blue-border: rgba(59, 130, 246, 0.32);
 
   --status-green: #10b981;
-  --status-green-dim: rgba(16, 185, 129, 0.14);
-  --status-green-border: rgba(16, 185, 129, 0.35);
+  --status-green-dim: rgba(16, 185, 129, 0.12);
+  --status-green-border: rgba(16, 185, 129, 0.32);
 
   --status-amber: #f59e0b;
-  --status-amber-dim: rgba(245, 158, 11, 0.14);
-  --status-amber-border: rgba(245, 158, 11, 0.35);
+  --status-amber-dim: rgba(245, 158, 11, 0.12);
+  --status-amber-border: rgba(245, 158, 11, 0.34);
 
   --status-red: #ef4444;
-  --status-red-dim: rgba(239, 68, 68, 0.16);
-  --status-red-border: rgba(239, 68, 68, 0.45);
+  --status-red-dim: rgba(239, 68, 68, 0.14);
+  --status-red-border: rgba(239, 68, 68, 0.42);
 
   /* Fonts */
-  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
+  --font-sans: 'IBM Plex Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'IBM Plex Mono', ui-monospace, SFMono-Regular, Consolas, monospace;
 
-  /* Sizing */
-  --topbar-height: 54px;
-  --sidebar-width: 240px;
-  --sidebar-collapsed: 64px;
-  --radius-xs: 4px;
-  --radius-sm: 6px;
-  --radius-md: 8px;
+  /* Sizing & Disciplined Radii */
+  --topbar-height: 52px;
+  --sidebar-width: 236px;
+  --sidebar-collapsed: 60px;
+  --radius-xs: 3px;
+  --radius-sm: 4px;
+  --radius-md: 6px;
 
-  /* Motion */
-  --ease-fast: 0.15s cubic-bezier(0.2, 0, 0, 1);
-  --ease-normal: 0.22s cubic-bezier(0.2, 0, 0, 1);
+  /* Restrained Motion */
+  --ease-fast: 0.14s cubic-bezier(0.2, 0, 0, 1);
+  --ease-normal: 0.2s cubic-bezier(0.2, 0, 0, 1);
 }

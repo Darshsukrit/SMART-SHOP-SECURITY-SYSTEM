@@ -40,20 +40,32 @@ export function initShell(store, onSectionChange) {
   const backdrop = document.getElementById('sidebarBackdrop');
   const simBar = document.getElementById('simBar');
   const storeSelect = document.getElementById('storeSelector');
+  const mobileStoreSelect = document.getElementById('mobileStoreSelector');
 
-  // Populate store selector
+  // Populate store selectors (desktop + mobile drawer)
+  const storeOptionsHtml = STORES.map(
+    (s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.code)} · ${escapeHtml(s.name)}</option>`
+  ).join('');
+
+  function handleStoreChange(nextId) {
+    store.getState().settings.activeStoreId = nextId;
+    if (storeSelect) storeSelect.value = nextId;
+    if (mobileStoreSelect) mobileStoreSelect.value = nextId;
+    store.persistSettings();
+    const chosen = STORES.find((s) => s.id === nextId);
+    showToast(`Switched active site to ${chosen?.name || nextId}`, 'info');
+    store.emit('security');
+  }
+
   if (storeSelect) {
-    storeSelect.innerHTML = STORES.map(
-      (s) => `<option value="${escapeHtml(s.id)}">${escapeHtml(s.code)} · ${escapeHtml(s.name)}</option>`
-    ).join('');
+    storeSelect.innerHTML = storeOptionsHtml;
     storeSelect.value = store.getState().settings.activeStoreId;
-    storeSelect.addEventListener('change', (e) => {
-      store.getState().settings.activeStoreId = e.target.value;
-      store.persistSettings();
-      const chosen = STORES.find((s) => s.id === e.target.value);
-      showToast(`Switched active site to ${chosen?.name || e.target.value}`, 'info');
-      store.emit('security');
-    });
+    storeSelect.addEventListener('change', (e) => handleStoreChange(e.target.value));
+  }
+  if (mobileStoreSelect) {
+    mobileStoreSelect.innerHTML = storeOptionsHtml;
+    mobileStoreSelect.value = store.getState().settings.activeStoreId;
+    mobileStoreSelect.addEventListener('change', (e) => handleStoreChange(e.target.value));
   }
 
   function navigateTo(sectionId) {
@@ -72,6 +84,7 @@ export function initShell(store, onSectionChange) {
 
     sidebar?.classList.remove('mobile-open');
     backdrop?.classList.remove('active');
+    document.body.style.overflow = '';
 
     onSectionChange(sectionId);
   }
@@ -95,12 +108,14 @@ export function initShell(store, onSectionChange) {
 
   // Mobile menu toggle
   document.getElementById('mobileMenuBtn')?.addEventListener('click', () => {
-    sidebar?.classList.toggle('mobile-open');
-    backdrop?.classList.toggle('active');
+    const isOpen = sidebar?.classList.toggle('mobile-open');
+    backdrop?.classList.toggle('active', Boolean(isOpen));
+    document.body.style.overflow = isOpen ? 'hidden' : '';
   });
   backdrop?.addEventListener('click', () => {
     sidebar?.classList.remove('mobile-open');
     backdrop?.classList.remove('active');
+    document.body.style.overflow = '';
   });
 
   // Global search
@@ -176,11 +191,12 @@ export function initShell(store, onSectionChange) {
   function syncClock() {
     const state = store.getState();
     const now = getEffectiveDate(state);
+    const formatted = formatTime(now, { includeSeconds: true, use24Hour: state.settings.use24HourClock });
     const timeEl = document.getElementById('topbarClockTime');
+    const mobileTimeEl = document.getElementById('mobileClockTime');
     const metaEl = document.getElementById('topbarClockMeta');
-    if (timeEl) {
-      timeEl.textContent = formatTime(now, { includeSeconds: true, use24Hour: state.settings.use24HourClock });
-    }
+    if (timeEl) timeEl.textContent = formatted;
+    if (mobileTimeEl) mobileTimeEl.textContent = formatted;
     if (metaEl) {
       const modeTag = state.clockMode === 'SIMULATED' ? 'SIMULATED CLOCK' : formatHeaderDate(now);
       metaEl.textContent = modeTag;
@@ -189,19 +205,22 @@ export function initShell(store, onSectionChange) {
 
   function syncTopbar() {
     const state = store.getState();
-    const modePill = document.getElementById('topbarModePill');
-    if (modePill) {
-      const isAfter = state.securityMode === 'AFTER_HOURS';
-      modePill.className = `pill ${isAfter ? 'pill-amber' : 'pill-green'}`;
-      modePill.textContent = isAfter ? 'AFTER_HOURS (ARMED)' : 'NORMAL (06:00-22:59)';
-    }
+    const isAfter = state.securityMode === 'AFTER_HOURS';
+    const modeClass = `pill ${isAfter ? 'pill-amber' : 'pill-green'}`;
+    const modeText = isAfter ? 'AFTER_HOURS (ARMED)' : 'NORMAL (06:00-22:59)';
 
+    const modePill = document.getElementById('topbarModePill');
+    const mobileModePill = document.getElementById('mobileModePill');
+    if (modePill) { modePill.className = modeClass; modePill.textContent = modeText; }
+    if (mobileModePill) { mobileModePill.className = modeClass; mobileModePill.textContent = isAfter ? 'AFTER_HOURS' : 'NORMAL'; }
+
+    const active = state.alarmStatus === 'ACTIVE';
+    const alarmClass = `pill ${active ? 'pill-red' : 'pill-gray'}`;
+    const alarmText = active ? 'ALARM ACTIVE' : 'ALARM IDLE';
     const alarmPill = document.getElementById('topbarAlarmPill');
-    if (alarmPill) {
-      const active = state.alarmStatus === 'ACTIVE';
-      alarmPill.className = `pill ${active ? 'pill-red' : 'pill-gray'}`;
-      alarmPill.textContent = active ? 'ALARM ACTIVE' : 'ALARM IDLE';
-    }
+    const mobileAlarmPill = document.getElementById('mobileAlarmPill');
+    if (alarmPill) { alarmPill.className = alarmClass; alarmPill.textContent = alarmText; }
+    if (mobileAlarmPill) { mobileAlarmPill.className = alarmClass; mobileAlarmPill.textContent = alarmText; }
 
     const notifBadge = document.getElementById('notifUnreadBadge');
     const unread = state.notifications.filter((n) => !n.read).length;

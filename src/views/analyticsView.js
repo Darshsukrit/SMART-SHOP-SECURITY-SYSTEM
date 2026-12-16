@@ -130,10 +130,15 @@ export function mountAnalyticsView(container, store) {
             labels: ['Critical', 'Warning', 'Info'],
             datasets: [{ data: sevCounts, backgroundColor: ['#ef4444', '#f59e0b', '#3b82f6'], borderWidth: 0 }]
           },
-          options: {
+            options: {
             responsive: true,
             maintainAspectRatio: false,
-            plugins: { legend: { position: 'right', labels: { color: '#cbd5e1' } } }
+            plugins: {
+              legend: {
+                position: typeof window !== 'undefined' && window.innerWidth <= 640 ? 'bottom' : 'right',
+                labels: { color: '#cbd5e1' }
+              }
+            }
           }
         })
       );

@@ -49,7 +49,7 @@ npm run build
 
 ## Technology Stack
 
-- **Core**: HTML5, CSS3 (dark-first SOC design tokens), Vanilla ES Modules
+- **Core**: HTML5, CSS3 (dark-first SOC design tokens, `IBM Plex Sans` & `IBM Plex Mono`, responsive desktop/tablet/mobile layouts), Vanilla ES Modules
 - **Build & Test**: Vite `^8.4.4`, Vitest `^5.1.2`
 - **UI & Charts**: Lucide `^1.92.0`, Chart.js `^4.6.3`
 - **Persistence**: Versioned, schema-validated `localStorage`
